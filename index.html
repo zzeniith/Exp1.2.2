@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Filter</title>
+<style>
+*{box-sizing:border-box;} body{font-family:Arial;background:#f2f2f2;margin:0;padding:20px;}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:750px;margin:auto;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:750px;margin:15px auto;}
+.card{background:#fff;padding:12px;border-radius:12px;box-shadow:0 3px 6px rgba(0,0,0,.15);transition:.3s;}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h3>Products</h3>
+  <select id="sort">
+    <option value="all">All Products</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Fashion">Fashion</option>
+    <option value="Accessories">Accessories</option>
+  </select>
+</div>
+
+<div id="list" class="grid"></div>
+
+<script>
+let products=[
+  {n:"Shoes",t:"Fashion",p:999},
+  {n:"Phone",t:"Electronics",p:8999},
+  {n:"Bag",t:"Fashion",p:799},
+  {n:"Watch",t:"Accessories",p:1499}
+];
+
+let list=document.getElementById("list"), sort=document.getElementById("sort");
+
+function show(arr){
+  list.innerHTML="";
+  arr.forEach(x=>list.innerHTML+=`<div class="card"><b>${x.n}</b><p>${x.t}</p><p>₹${x.p}</p></div>`);
+}
+
+sort.onchange=()=>{
+  let val=sort.value;
+  let filtered = (val=="all") ? products : products.filter(x=>x.t==val);
+  show(filtered);
+};
+
+show(products);
+</script>
+
+</body>
+</html>
